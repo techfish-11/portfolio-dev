@@ -102,11 +102,11 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--link); outline
 }
 .hero h2 { margin: 1rem 0 1.5rem; font-size: clamp(1.9rem, 5vw, 3.3rem); letter-spacing: -.03em; line-height: 1.45; }
 .hero > p:not(.eyebrow) { max-width: 46rem; }
+.he-banner { width: 200px; max-width: 100%; }
 .hero .he-banner {
   position: absolute;
   right: var(--hero-padding);
   bottom: var(--hero-padding);
-  width: 200px;
   max-width: calc(100% - var(--hero-padding) - var(--hero-padding));
 }
 .he-banner a { display: block; }
