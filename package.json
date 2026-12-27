@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-dev",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "node --env-file-if-exists=.env scripts/build-blog.mjs",
+    "preview": "node --env-file-if-exists=.env scripts/preview.mjs",
+    "preview:sample": "node scripts/preview.mjs --sample"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "highlight.js": "^11.13.0"
+  }
+}

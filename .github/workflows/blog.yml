@@ -1,0 +1,45 @@
+name: Build blog
+
+on:
+  # microCMS の Webhook（GitHub Actions）から呼ばれる
+  repository_dispatch:
+    types: [microcms]
+  # 手動実行
+  workflow_dispatch:
+  # 生成スクリプトを変えたとき
+  push:
+    branches: [main]
+    paths: [scripts/**, package-lock.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
+          MICROCMS_ENDPOINT: ${{ vars.MICROCMS_ENDPOINT }}
+      - name: Commit changes
+        run: |
+          git add -A blog index.html
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ブログを更新"
+          git pull --rebase origin main
+          git push
