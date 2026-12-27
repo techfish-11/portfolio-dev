@@ -6,6 +6,12 @@
     <description>サーバーやネットワーク、開発のことを書いています。</description>
     <language>ja</language>
     <atom:link href="https://techfish.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
-
+    <item>
+      <title>ブログ始めました</title>
+      <link>https://techfish.dev/blog/dw7d1azez7y/</link>
+      <guid isPermaLink="true">https://techfish.dev/blog/dw7d1azez7y/</guid>
+      <pubDate>Sun, 27 Dec 2026 05:16:37 GMT</pubDate>
+      <description>ブログを始めてみました。</description>
+    </item>
   </channel>
 </rss>
